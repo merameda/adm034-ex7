@@ -1,0 +1,16 @@
+name: Authenticate Deployment
+description: Simulate deployment authentication
+inputs:
+  token:
+    description: Exercise deployment token
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Authenticate
+      shell: bash
+      env:
+        TOKEN: ${{ inputs.token }}
+      run: |
+        echo "Authenticating with token: ***"
+        echo "Token length: ${#TOKEN}"
